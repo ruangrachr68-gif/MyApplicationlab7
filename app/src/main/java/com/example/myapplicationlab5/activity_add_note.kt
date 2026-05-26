@@ -1,73 +1,34 @@
 package com.example.myapplicationlab5
-
 import android.os.Bundle
 import android.view.View
-import android.widget.Button
-import android.widget.EditText
-import android.widget.RadioButton
-import android.widget.Toast
+import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
-import java.util.Date
-
 class AddNoteActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        setContentView(R.layout.activity_add_note)
 
-        val edtName = findViewById<EditText?>(R.id.edt_name)
-        val edtId = findViewById<EditText?>(R.id.edt_id)
-        val edtTitle = findViewById<EditText?>(R.id.edt_title)
-        val edtContent = findViewById<EditText?>(R.id.edt_content)
-        val rbPremium = findViewById<RadioButton?>(R.id.rb_premium)
-        val rbChecklist = findViewById<RadioButton?>(R.id.rb_checklist_note)
-        val btnSave = findViewById<Button?>(R.id.btn_save)
+        val btnSaveNote = findViewById<Button>(R.id.btnSaveNote)
+        val saveProgressBar = findViewById<ProgressBar>(R.id.saveProgressBar)
 
-        // Event 2: คลิกเพื่อบันทึกข้อมูล
-        btnSave?.setOnClickListener(object : View.OnClickListener {
-            override fun onClick(v: View?) {
-                // 1. สร้าง User ตามเงื่อนไข (Model logic)
-                val user: User
-                if (rbPremium?.isChecked == true) {
-                    user = UserVIP(
-                        edtName?.text.toString(),
-                        "Unknown",
-                        edtId?.text.toString(),
-                        "Gold",
-                        0.1
-                    )
-                } else {
-                    user = User(edtName?.text.toString(), "Unknown", edtId?.text.toString())
+        btnSaveNote.setOnClickListener {
+            saveProgressBar.visibility = View.VISIBLE
+            btnSaveNote.visibility = View.GONE
+
+            Thread {
+                try {
+                    Thread.sleep(2000)
+                } catch (e: InterruptedException) {
+                    e.printStackTrace()
                 }
 
-                // 2. สร้าง Note ตามเงื่อนไข (Model logic)
-                val note: Note?
-                val date: String? = Date().toString()
-                if (rbChecklist?.isChecked == true) {
-                    note = CheckListNote(
-                        edtTitle?.text.toString(),
-                        edtContent?.text.toString(),
-                        date
-                    )
-                } else {
-                    note = TextNote(
-                        edtTitle?.text.toString(),
-                        edtContent?.text.toString(),
-                        date,
-                        "Brief info"
-                    )
+                runOnUiThread {
+                    saveProgressBar.visibility = View.GONE
+                    btnSaveNote.visibility = View.VISIBLE
+                    Toast.makeText(this, "บันทึกข้อมูลโน้ตเรียบร้อยแล้ว!", Toast.LENGTH_SHORT).show()
                 }
-
-                // สั่งประมวลผลข้อมูล (เรียกใช้ Method จากคลาสที่ออกแบบไว้)
-                user.print()
-                note?.getSummary()
-
-                Toast.makeText(
-                    this@AddNoteActivity,
-                    "บันทึกโน้ตของ " + user.name + " แล้ว",
-                    Toast.LENGTH_SHORT
-                ).show()
-                finish() // กลับหน้าหลัก
-            }
-        })
+            }.start()
+        }
     }
 }

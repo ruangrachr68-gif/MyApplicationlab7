@@ -1,34 +1,132 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5">
-
+    android:background="#FFFFFF">
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
-        android:gravity="center"
-        android:orientation="vertical">
-
+        android:orientation="vertical"
+        android:padding="30dp">
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#CCCCCC"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp"/>
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="สมุดบันทึกโน้ต"
-            android:textColor="#000000"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:text="(User Class)"
+            android:textColor="#888888"
+            android:textSize="16sp" />
+        <EditText
+            android:id="@+id/edtName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Name"
+            android:layout_marginTop="10dp"
+            android:padding="12dp" />
+        <EditText
+            android:id="@+id/edtID"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="ID"
+            android:layout_marginTop="10dp"
+            android:padding="12dp" />
+        <RadioGroup
+            android:id="@+id/rgUserType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="15dp">
+            <RadioButton
+                android:id="@+id/rbFree"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Free User"
+                android:buttonTint="#6200EE"
+                android:checked="true" />
+            <RadioButton
+                android:id="@+id/rbPremium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Premium User"
+                android:buttonTint="#6200EE"
+                android:layout_marginLeft="20dp" />
+        </RadioGroup>
 
-        <Button
-            android:id="@+id/btn_add"
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#EEEEEE"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="20dp"/>
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:text="(Note Class)"
+            android:textColor="#888888"
+            android:textSize="16sp" />
+        <EditText
+            android:id="@+id/edtTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="(Title)"
+            android:layout_marginTop="10dp"
+            android:padding="12dp" />
+        <RadioGroup
+            android:id="@+id/rgNoteType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="15dp">
+            <RadioButton
+                android:id="@+id/rbTextNote"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Text Note"
+                android:buttonTint="#6200EE"
+                android:checked="true" />
+            <RadioButton
+                android:id="@+id/rbChecklist"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Checklist Note"
+                android:buttonTint="#6200EE"
+                android:layout_marginLeft="20dp" />
+        </RadioGroup>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ใส่เนื้อหาความหมายดังนี้"
+            android:layout_marginTop="20dp"
+            android:textColor="#333333" />
+        <EditText
+            android:id="@+id/edtContent"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:layout_marginTop="10dp"
+            android:background="@android:drawable/edit_text"
+            android:gravity="top"
+            android:padding="10dp"
+            android:inputType="textMultiLine" />
+        <ProgressBar
+            android:id="@+id/saveProgressBar"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="20dp"
+            android:indeterminateTint="#6200EE"
+            android:visibility="gone" />
+        <Button
+            android:id="@+id/btnSaveNote"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="บันทึกข้อมูลโน้ต"
+            android:textColor="#FFFFFF"
             android:backgroundTint="#6200EE"
-            android:paddingLeft="24dp"
-            android:paddingRight="24dp"
-            android:text="เพิ่มโน้ตใหม่"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF" />
+            android:layout_marginTop="20dp"
+            android:textAllCaps="false" />
     </LinearLayout>
-</RelativeLayout>
+</ScrollView>
